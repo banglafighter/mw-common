@@ -35,7 +35,7 @@ class MwUtil:
         return unique_id.lower()
 
     @staticmethod
-    def get_random_6digit():
+    def get_random_6digit() -> str:
         random_number = random.randint(0, 999999)
         return "{:06d}".format(random_number)
 
