@@ -273,6 +273,10 @@ class DateUtil:
 
         return " ".join(parts) if parts else ""
 
+    @classmethod
+    def get_day_of_week(cls, base_date: date | datetime) -> str:
+        return base_date.strftime("%A")
+
 
 # Python datetime format codes:
 #
