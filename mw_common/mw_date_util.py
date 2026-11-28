@@ -180,16 +180,34 @@ class DateUtil:
         return datetime.now()
 
     @classmethod
-    def current_year(cls):
-        return datetime.now().year
+    def current_year(cls, value: date | datetime | None = None) -> int:
+        if value is None:
+            value = datetime.now()
+        return value.year
 
     @classmethod
-    def current_month(cls):
-        return datetime.now().month
+    def current_month(cls, value: date | datetime | None = None) -> int:
+        if value is None:
+            value = datetime.now()
+        return value.month
 
     @classmethod
-    def current_day(cls):
-        return datetime.now().day
+    def current_day(cls, value: date | datetime | None = None) -> int:
+        if value is None:
+            value = datetime.now()
+        return value.day
+
+    @classmethod
+    def current_year_name(cls, value: date | datetime | None = None) -> str:
+        return (value if value is not None else datetime.now()).strftime("%Y")
+
+    @classmethod
+    def current_month_name(cls, value: date | datetime | None = None, short: bool = False) -> str:
+        return (value if value is not None else datetime.now()).strftime("%b" if short else "%B")
+
+    @classmethod
+    def current_day_name(cls, value: date | datetime | None = None, short: bool = False) -> str:
+        return (value if value is not None else datetime.now()).strftime("%a" if short else "%A")
 
     @classmethod
     def current_time(cls):
