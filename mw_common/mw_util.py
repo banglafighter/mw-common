@@ -1,5 +1,6 @@
 import base64
 import random
+import secrets
 import string
 import sys
 import uuid
@@ -28,7 +29,7 @@ class MwUtil:
         return unique_id
 
     @staticmethod
-    def get_random(length=12) -> str:
+    def get_random(length: int = 12) -> str:
         unique_id = MwUtil.uuid()
         unique_id = unique_id.replace("-", "")
         unique_id = unique_id[:length]
@@ -38,6 +39,12 @@ class MwUtil:
     def get_random_6digit() -> str:
         random_number = random.randint(0, 999999)
         return "{:06d}".format(random_number)
+
+    @staticmethod
+    def get_random_code(length: int = 12) -> str:
+        chars = "123456789ABCDEFGHJKMNPQRSTUVWXYZ"
+        code = ''.join(secrets.choice(chars) for _ in range(length))
+        return code
 
     @staticmethod
     def generate_alphanumeric_code(length: int = 4):
