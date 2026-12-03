@@ -99,6 +99,22 @@ class DateUtil:
         return date(date_object.year, date_object.month, last_day)
 
     @classmethod
+    def get_days_between(cls, start_date: date | datetime, end_date: date | datetime) -> list[date]:
+        if isinstance(start_date, datetime):
+            start_date = start_date.date()
+
+        if isinstance(end_date, datetime):
+            end_date = end_date.date()
+
+        if start_date > end_date:
+            return []
+
+        return [
+            start_date + timedelta(days=i)
+            for i in range((end_date - start_date).days + 1)
+        ]
+
+    @classmethod
     def get_weekday(cls):
         today = date.today()
         return today.strftime("%A")
